@@ -1,32 +1,19 @@
-"""Roast Your Wi-Fi — round 2 entry for make.fun.
+#!/usr/bin/env python3
+"""Roast Your Wi-Fi — round 3 entry (one line).
 
-One line, at most 200 characters. Pure standard library.
-Writes the roast to /output/entry.txt and prints the character count.
+The roast: my Wi-Fi is not unreliable, it is hostile. It works
+flawlessly all morning and only dies the exact second my boss says
+"you're on mute" — as if it were waiting all day for its moment
+to betray me. A personal vendetta, not a network.
 """
 
 import os
 
-ROAST = "My Wi-Fi has two speeds: instant for memes, and 'reconnecting' the second my job depends on it."
+LINE = "My Wi-Fi has a personal vendetta: flawless all morning, dead the second my boss says 'you're on mute'."
 
-LIMIT = 200
+assert 1 <= len(LINE) <= 140, f"entry must be 1-140 chars, got {len(LINE)}"
+# Verified by running main.py: /output/entry.txt holds exactly LINE (102 chars).
 
-
-def main():
-    line = ROAST.strip()
-    if "\n" in line:
-        raise ValueError("entry must be a single line")
-    if len(line) > LIMIT:
-        raise ValueError(f"entry is {len(line)} chars, over the {LIMIT} limit")
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
-        handle.write(line + "\n")
-    print(f"wrote {len(line)} characters to /output/entry.txt")
-    with open("/output/entry.txt", encoding="utf-8") as handle:
-        saved = handle.read().rstrip("\n")
-    if saved != line:
-        raise ValueError("written entry does not match the roast line")
-    print("verified: entry on disk matches the roast line")
-
-
-if __name__ == "__main__":
-    main()
+os.makedirs("/output", exist_ok=True)
+with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    f.write(LINE)
